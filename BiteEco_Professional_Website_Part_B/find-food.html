@@ -1,13 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Find Discounted Food Near You | BiteEco Manchester</title>
 
-  <meta name="description" content="Discover affordable illustrative surplus food offers in Manchester. Search discounted meals, bakery products and vegetarian food with BiteEco.">
+  <meta name="description" content="Discover affordable illustrative surplus food offers in Manchester. Search discounted meals, vegetarian food and more with BiteEco.">
 
   <meta name="keywords" content="surplus food Manchester, discounted food Manchester, cheap student food Manchester, affordable meals, sustainable food marketplace, reduce food waste">
 
@@ -47,11 +48,6 @@
       box-shadow: var(--shadow);
     }
 
-    .empty-icon {
-      font-size: 44px;
-      margin-bottom: 12px;
-    }
-
     .empty-state h2 {
       color: var(--forest);
       margin-bottom: 12px;
@@ -61,6 +57,7 @@
       color: var(--muted);
       max-width: 540px;
       margin: 0 auto 20px;
+      line-height: 1.7;
     }
 
     .selection-feedback {
@@ -95,7 +92,7 @@
       display: none !important;
     }
 
-    @media(max-width:780px) {
+    @media (max-width:780px) {
       .filter-actions {
         flex-direction: row;
         grid-column: 1 / -1;
@@ -106,9 +103,13 @@
       }
     }
 
-    @media(max-width:520px) {
+    @media (max-width:520px) {
       .filter-actions {
         flex-direction: column;
+      }
+
+      .empty-state {
+        padding: 28px 16px;
       }
     }
   </style>
@@ -118,6 +119,8 @@
 
 <a class="skip" href="#main">Skip to main content</a>
 
+<!-- ANNOUNCEMENT -->
+
 <div class="announcement">
   <div class="container">
     <span>🍃 Good food deserves a second chance.</span>
@@ -125,7 +128,10 @@
   </div>
 </div>
 
+<!-- HEADER -->
+
 <header class="header">
+
   <div class="container nav">
 
     <a class="logo" href="index.html" aria-label="BiteEco home">
@@ -133,14 +139,17 @@
       <span>Bite<span>Eco</span></span>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       aria-expanded="false"
       aria-controls="main-nav"
-      aria-label="Open navigation menu">
+      aria-label="Open navigation menu"
+      type="button">
       ☰ Menu
     </button>
 
     <nav class="navlinks" id="main-nav" aria-label="Main navigation">
+
       <a href="index.html">Home</a>
       <a href="find-food.html" aria-current="page">Find Food</a>
       <a href="how-it-works.html">How It Works</a>
@@ -149,6 +158,7 @@
       <a href="blog.html">Blog/Resources</a>
       <a href="about.html">About</a>
       <a href="support.html">Support</a>
+
     </nav>
 
     <div class="nav-actions">
@@ -156,13 +166,17 @@
     </div>
 
   </div>
+
 </header>
+
+<!-- MAIN CONTENT -->
 
 <main id="main">
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
 
   <section class="page-hero">
+
     <div class="container">
 
       <span class="eyebrow">The BiteEco marketplace</span>
@@ -176,6 +190,7 @@
       </p>
 
     </div>
+
   </section>
 
   <section class="content container">
@@ -183,17 +198,22 @@
     <!-- PROTOTYPE DISCLOSURE -->
 
     <div class="notice">
+
       <strong>Academic prototype disclosure:</strong>
+
       All food listings, businesses, prices, distances and collection
       times displayed on this page are fictional demonstration examples.
       They do not represent real-time availability. Selecting an offer
       does not create a reservation, order or payment.
+
     </div>
 
-    <!-- SECTION INTRODUCTION -->
+    <!-- INTRODUCTION -->
 
     <div class="section-head" style="margin-top:32px">
+
       <div>
+
         <span class="eyebrow">Explore the marketplace</span>
 
         <h2>Discover food offers</h2>
@@ -202,12 +222,15 @@
           Search by food or business name, filter by food category,
           and explore different Manchester neighbourhoods.
         </p>
+
       </div>
+
     </div>
 
     <!-- SEARCH AND FILTER -->
 
-    <form class="filterbar"
+    <form
+      class="filterbar"
       id="offer-filter-form"
       role="search">
 
@@ -275,7 +298,7 @@
 
     </form>
 
-    <!-- RESULT COUNTER -->
+    <!-- RESULTS STATUS -->
 
     <p
       id="offer-status"
@@ -286,7 +309,7 @@
       Showing 4 illustrative offers.
     </p>
 
-    <!-- OFFER SELECTION FEEDBACK -->
+    <!-- SELECTION FEEDBACK -->
 
     <div
       id="selection-status"
@@ -296,7 +319,7 @@
       hidden>
     </div>
 
-    <!-- EMPTY SEARCH STATE -->
+    <!-- NO RESULTS -->
 
     <section
       id="no-results"
@@ -306,14 +329,12 @@
 
       <div class="empty-icon" aria-hidden="true">🔎</div>
 
-      <h2 id="empty-heading">
-        No matching offers found
-      </h2>
+      <h2 id="empty-heading">No matching offers found</h2>
 
       <p>
-        There are currently no illustrative food offers matching
-        your selected filters. Try another food category, change
-        the area or clear your filters to see all available examples.
+        There are no illustrative food offers matching your current
+        filters. Try another search term, change the category or
+        select a different area.
       </p>
 
       <button
@@ -331,16 +352,17 @@
 
       <!-- OFFER 1 -->
 
-      <article class="offer"
+      <article
+        class="offer"
         data-type="Meals"
         data-area="City Centre"
-        data-search="pasta bowl fresh italian kitchen tomato meal">
+        data-search="pasta bowl italian kitchen meal tomato">
 
         <div class="offer-img">
 
           <img
             src="assets/pasta.jpg"
-            alt="Illustrative pasta bowl with tomato sauce and basil">
+            alt="Illustrative pasta bowl">
 
           <span class="discount">60% OFF</span>
 
@@ -375,27 +397,29 @@
             <button
               class="btn small reserve"
               type="button"
-              data-offer="Pasta bowl – fresh & tasty">
+              data-offer="Pasta bowl – fresh and tasty">
               Select offer
             </button>
 
           </div>
 
         </div>
+
       </article>
 
       <!-- OFFER 2 -->
 
-      <article class="offer"
+      <article
+        class="offer"
         data-type="Meals"
         data-area="Northern Quarter"
-        data-search="chicken sandwich cafe riverside lunch meal">
+        data-search="chicken sandwich cafe riverside lunch">
 
         <div class="offer-img">
 
           <img
             src="assets/sandwich.jpg"
-            alt="Illustrative chicken sandwich with salad">
+            alt="Illustrative chicken sandwich">
 
           <span class="discount">50% OFF</span>
 
@@ -437,11 +461,13 @@
           </div>
 
         </div>
+
       </article>
 
       <!-- OFFER 3 -->
 
-      <article class="offer"
+      <article
+        class="offer"
         data-type="Other"
         data-area="City Centre"
         data-search="sushi platter sakura sushi japanese rice fish">
@@ -492,14 +518,16 @@
           </div>
 
         </div>
+
       </article>
 
       <!-- OFFER 4 -->
 
-      <article class="offer"
+      <article
+        class="offer"
         data-type="Vegetarian"
         data-area="Oxford Road"
-        data-search="healthy salad bowl green bites vegetarian seasonal">
+        data-search="salad bowl green bites vegetarian healthy seasonal">
 
         <div class="offer-img">
 
@@ -547,11 +575,12 @@
           </div>
 
         </div>
+
       </article>
 
     </div>
 
-    <!-- CUSTOMER JOURNEY -->
+    <!-- HOW IT WORKS CTA -->
 
     <section style="margin-top:55px">
 
@@ -562,9 +591,8 @@
           <h2>What happens after selecting food?</h2>
 
           <p>
-            Discover how the proposed BiteEco marketplace
-            would connect consumers with participating
-            food businesses.
+            Discover how the proposed BiteEco marketplace would
+            connect consumers with participating food businesses.
           </p>
 
         </div>
@@ -576,6 +604,18 @@
       </div>
 
     </section>
+
+    <!-- FINAL DISCLOSURE -->
+
+    <p class="notice" style="margin-top:24px">
+
+      <strong>Important:</strong>
+      Offers and businesses are fictional examples. Selection
+      does not create a reservation or payment. A live platform
+      would require verified businesses, live inventory, clear
+      allergen and food information, and secure checkout.
+
+    </p>
 
   </section>
 
@@ -656,7 +696,11 @@
 
       </form>
 
-      <p class="muted" id="newsletter-status" role="status">
+      <p
+        class="muted"
+        id="newsletter-status"
+        role="status"
+        aria-live="polite">
         Demonstration only. No subscriptions are sent or stored.
       </p>
 
