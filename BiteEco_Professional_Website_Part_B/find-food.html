@@ -1,16 +1,686 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find Discounted Food Near You | BiteEco Manchester</title><meta name="description" content="Search discounted food and surplus meal offers in Manchester. Filter illustrative BiteEco listings by food type and area."><meta name="theme-color" content="#063e2e"><!-- GA4: Add the real Measurement ID only after creating your GA4 web stream. --><!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> --><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to main content</a><div class="announcement"><div class="container"><span>🍃 Good food deserves a second chance.</span><span>Manchester, UK · Sustainable surplus-food marketplace</span></div></div><header class="header"><div class="container nav"><a class="logo" href="index.html" aria-label="BiteEco home"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="index.html" >Home</a><a href="find-food.html" aria-current=page>Find Food</a><a href="how-it-works.html" >How It Works</a><a href="businesses.html" >For Businesses</a><a href="sustainability.html" >Sustainability</a><a href="blog.html" >Blog/Resources</a><a href="about.html" >About</a><a href="support.html" >Support</a></nav><div class="nav-actions"><a class="btn small light" href="account.html">Account ↗</a></div></div></header><main id="main">
-<section class="page-hero"><div class="container"><span class="eyebrow">The BiteEco marketplace</span><h1>Find food. Save more.</h1><p>Search discounted surplus-food offers from local restaurants and cafés. Compare prices, food descriptions and collection windows before choosing an offer.</p></div></section>
-<section class="content container"><div class="filterbar" role="search"><div class="field"><label for="offer-search">Search food or business</label><input id="offer-search" type="search" placeholder="e.g. pasta, bakery, café"></div><div class="field"><label for="food-type">Food type</label><select id="food-type"><option value="">All types</option><option>Meals</option><option>Bakery</option><option>Vegetarian</option><option>Other</option></select></div><div class="field"><label for="area">Area</label><select id="area"><option value="">All areas</option><option>City Centre</option><option>Oxford Road</option><option>Northern Quarter</option></select></div><button class="btn" id="filter-btn">Search offers</button></div><p id="offer-status" class="status" aria-live="polite">Showing 4 illustrative offers.</p>
-<div class="offer-grid" id="offer-list">
-<article class="offer" data-type="Meals" data-area="City Centre" data-search="pasta bowl italian kitchen meal"><div class="offer-img"><img src="assets/pasta.jpg" alt="Pasta bowl"><span class="discount">60% OFF</span></div><div class="offer-body"><span class="pill">Meals · City Centre</span><h3>Pasta bowl – fresh & tasty</h3><p class="muted">Pasta with tomato sauce. Ask the business about ingredients and allergens.</p><div class="meta">📍 The Italian Kitchen · 0.8 km</div><div class="meta">◷ Collect 8–9 pm</div><div class="price-row"><div><span class="price">£4.80</span><span class="old">£12.00</span></div><button class="btn small reserve" data-offer="Pasta bowl">Select offer</button></div></div></article>
-<article class="offer" data-type="Meals" data-area="Northern Quarter" data-search="chicken sandwich cafe riverside sandwich"><div class="offer-img"><img src="assets/sandwich.jpg" alt="Chicken sandwich"><span class="discount">50% OFF</span></div><div class="offer-body"><span class="pill">Meals · Northern Quarter</span><h3>Chicken sandwich</h3><p class="muted">Sandwich offer; exact contents and allergens should be confirmed with the business.</p><div class="meta">📍 Café Riverside · 1.2 km</div><div class="meta">◷ Collect 7–8 pm</div><div class="price-row"><div><span class="price">£4.00</span><span class="old">£8.00</span></div><button class="btn small reserve" data-offer="Chicken sandwich">Select offer</button></div></div></article>
-<article class="offer" data-type="Other" data-area="City Centre" data-search="sushi platter sakura sushi japanese"><div class="offer-img"><img src="assets/sushi.jpg" alt="Sushi platter"><span class="discount">40% OFF</span></div><div class="offer-body"><span class="pill">Other · City Centre</span><h3>Sushi platter</h3><p class="muted">Assorted sushi selection; check fish and allergen information with the business.</p><div class="meta">📍 Sakura Sushi · 1.5 km</div><div class="meta">◷ Collect 8–9 pm</div><div class="price-row"><div><span class="price">£10.80</span><span class="old">£18.00</span></div><button class="btn small reserve" data-offer="Sushi platter">Select offer</button></div></div></article>
-<article class="offer" data-type="Vegetarian" data-area="Oxford Road" data-search="salad bowl green bites vegetarian healthy"><div class="offer-img"><img src="assets/salad.jpg" alt="Healthy salad bowl"><span class="discount">50% OFF</span></div><div class="offer-body"><span class="pill">Vegetarian · Oxford Road</span><h3>Healthy salad bowl</h3><p class="muted">Seasonal salad bowl; ingredients and allergen details require confirmation.</p><div class="meta">📍 Green Bites · 1.1 km</div><div class="meta">◷ Collect 7–8 pm</div><div class="price-row"><div><span class="price">£5.00</span><span class="old">£10.00</span></div><button class="btn small reserve" data-offer="Healthy salad bowl">Select offer</button></div></div></article>
-</div><p class="notice" style="margin-top:24px">Prototype disclosure: offers and businesses are fictional examples. Selection does not create a reservation or payment. A live platform would require verified businesses, live inventory, clear allergen and food information, and secure checkout.</p></section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Find Discounted Food Near You | BiteEco Manchester</title>
+
+  <meta name="description" content="Discover affordable illustrative surplus food offers in Manchester. Search discounted meals, bakery products and vegetarian food with BiteEco.">
+
+  <meta name="keywords" content="surplus food Manchester, discounted food Manchester, cheap student food Manchester, affordable meals, sustainable food marketplace, reduce food waste">
+
+  <meta name="author" content="BiteEco">
+  <meta name="theme-color" content="#063e2e">
+
+  <link rel="canonical" href="https://vidhanmukhia-dotcom.github.io/PartB/BiteEco_Professional_Website_Part_B/find-food.html">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .filter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: end;
+    }
+
+    .filter-actions button {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .filter-help {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .empty-state {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 22px;
+      margin: 22px 0;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h2 {
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .selection-feedback {
+      background: var(--mint);
+      border-left: 4px solid var(--green);
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 8px;
+      color: var(--forest);
+    }
+
+    .offer .offer-body {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .offer .price-row {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .offer button:focus-visible,
+    .filterbar input:focus-visible,
+    .filterbar select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e6a23c;
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media(max-width:780px) {
+      .filter-actions {
+        flex-direction: row;
+        grid-column: 1 / -1;
+      }
+
+      .filter-actions button {
+        flex: 1;
+      }
+    }
+
+    @media(max-width:520px) {
+      .filter-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="announcement">
+  <div class="container">
+    <span>🍃 Good food deserves a second chance.</span>
+    <span>Manchester, UK · Sustainable surplus-food marketplace</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container nav">
+
+    <a class="logo" href="index.html" aria-label="BiteEco home">
+      <span class="leaf">❧</span>
+      <span>Bite<span>Eco</span></span>
+    </a>
+
+    <button class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label="Open navigation menu">
+      ☰ Menu
+    </button>
+
+    <nav class="navlinks" id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="find-food.html" aria-current="page">Find Food</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="businesses.html">For Businesses</a>
+      <a href="sustainability.html">Sustainability</a>
+      <a href="blog.html">Blog/Resources</a>
+      <a href="about.html">About</a>
+      <a href="support.html">Support</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn small light" href="account.html">Account ↗</a>
+    </div>
+
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO SECTION -->
+
+  <section class="page-hero">
+    <div class="container">
+
+      <span class="eyebrow">The BiteEco marketplace</span>
+
+      <h1>Find food. Save more.</h1>
+
+      <p>
+        Discover affordable surplus-food examples from Manchester
+        cafés and restaurants. Compare food descriptions, prices
+        and collection windows before selecting an example offer.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="content container">
+
+    <!-- PROTOTYPE DISCLOSURE -->
+
+    <div class="notice">
+      <strong>Academic prototype disclosure:</strong>
+      All food listings, businesses, prices, distances and collection
+      times displayed on this page are fictional demonstration examples.
+      They do not represent real-time availability. Selecting an offer
+      does not create a reservation, order or payment.
+    </div>
+
+    <!-- SECTION INTRODUCTION -->
+
+    <div class="section-head" style="margin-top:32px">
+      <div>
+        <span class="eyebrow">Explore the marketplace</span>
+
+        <h2>Discover food offers</h2>
+
+        <p class="sub">
+          Search by food or business name, filter by food category,
+          and explore different Manchester neighbourhoods.
+        </p>
+      </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <form class="filterbar"
+      id="offer-filter-form"
+      role="search">
+
+      <div class="field">
+
+        <label for="offer-search">
+          Search food or business
+        </label>
+
+        <input
+          id="offer-search"
+          type="search"
+          placeholder="e.g. pasta, bakery, café"
+          autocomplete="off"
+          aria-describedby="search-help">
+
+        <p class="filter-help" id="search-help">
+          Enter a food name or business name.
+        </p>
+
+      </div>
+
+      <div class="field">
+
+        <label for="food-type">Food type</label>
+
+        <select id="food-type">
+
+          <option value="">All types</option>
+          <option value="Meals">Meals</option>
+          <option value="Bakery">Bakery</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Other">Other</option>
+
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <label for="area">Area</label>
+
+        <select id="area">
+
+          <option value="">All areas</option>
+          <option value="City Centre">City Centre</option>
+          <option value="Oxford Road">Oxford Road</option>
+          <option value="Northern Quarter">Northern Quarter</option>
+
+        </select>
+
+      </div>
+
+      <div class="filter-actions">
+
+        <button class="btn" id="filter-btn" type="submit">
+          Search offers
+        </button>
+
+        <button class="btn outline" id="reset-filter" type="button">
+          Clear filters
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- RESULT COUNTER -->
+
+    <p
+      id="offer-status"
+      class="status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true">
+      Showing 4 illustrative offers.
+    </p>
+
+    <!-- OFFER SELECTION FEEDBACK -->
+
+    <div
+      id="selection-status"
+      class="selection-feedback"
+      role="status"
+      aria-live="polite"
+      hidden>
+    </div>
+
+    <!-- EMPTY SEARCH STATE -->
+
+    <section
+      id="no-results"
+      class="empty-state"
+      aria-labelledby="empty-heading"
+      hidden>
+
+      <div class="empty-icon" aria-hidden="true">🔎</div>
+
+      <h2 id="empty-heading">
+        No matching offers found
+      </h2>
+
+      <p>
+        There are currently no illustrative food offers matching
+        your selected filters. Try another food category, change
+        the area or clear your filters to see all available examples.
+      </p>
+
+      <button
+        class="btn"
+        id="reset-filter-again"
+        type="button">
+        Show all food offers
+      </button>
+
+    </section>
+
+    <!-- FOOD LISTINGS -->
+
+    <div class="offer-grid" id="offer-list">
+
+      <!-- OFFER 1 -->
+
+      <article class="offer"
+        data-type="Meals"
+        data-area="City Centre"
+        data-search="pasta bowl fresh italian kitchen tomato meal">
+
+        <div class="offer-img">
+
+          <img
+            src="assets/pasta.jpg"
+            alt="Illustrative pasta bowl with tomato sauce and basil">
+
+          <span class="discount">60% OFF</span>
+
+        </div>
+
+        <div class="offer-body">
+
+          <span class="pill">Meals · City Centre</span>
+
+          <h3>Pasta bowl – fresh & tasty</h3>
+
+          <p class="muted">
+            Pasta with tomato sauce. Ask the business about
+            ingredients and allergen information.
+          </p>
+
+          <div class="meta">
+            📍 The Italian Kitchen · 0.8 km
+          </div>
+
+          <div class="meta">
+            ◷ Collect 8–9 pm
+          </div>
+
+          <div class="price-row">
+
+            <div>
+              <span class="price">£4.80</span>
+              <span class="old">£12.00</span>
+            </div>
+
+            <button
+              class="btn small reserve"
+              type="button"
+              data-offer="Pasta bowl – fresh & tasty">
+              Select offer
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+      <!-- OFFER 2 -->
+
+      <article class="offer"
+        data-type="Meals"
+        data-area="Northern Quarter"
+        data-search="chicken sandwich cafe riverside lunch meal">
+
+        <div class="offer-img">
+
+          <img
+            src="assets/sandwich.jpg"
+            alt="Illustrative chicken sandwich with salad">
+
+          <span class="discount">50% OFF</span>
+
+        </div>
+
+        <div class="offer-body">
+
+          <span class="pill">Meals · Northern Quarter</span>
+
+          <h3>Chicken sandwich</h3>
+
+          <p class="muted">
+            Sandwich offer; exact contents and allergen information
+            should be confirmed with the business.
+          </p>
+
+          <div class="meta">
+            📍 Café Riverside · 1.2 km
+          </div>
+
+          <div class="meta">
+            ◷ Collect 7–8 pm
+          </div>
+
+          <div class="price-row">
+
+            <div>
+              <span class="price">£4.00</span>
+              <span class="old">£8.00</span>
+            </div>
+
+            <button
+              class="btn small reserve"
+              type="button"
+              data-offer="Chicken sandwich">
+              Select offer
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+      <!-- OFFER 3 -->
+
+      <article class="offer"
+        data-type="Other"
+        data-area="City Centre"
+        data-search="sushi platter sakura sushi japanese rice fish">
+
+        <div class="offer-img">
+
+          <img
+            src="assets/sushi.jpg"
+            alt="Illustrative assorted sushi platter">
+
+          <span class="discount">40% OFF</span>
+
+        </div>
+
+        <div class="offer-body">
+
+          <span class="pill">Other · City Centre</span>
+
+          <h3>Sushi platter</h3>
+
+          <p class="muted">
+            Assorted sushi selection; check fish ingredients
+            and allergen information with the business.
+          </p>
+
+          <div class="meta">
+            📍 Sakura Sushi · 1.5 km
+          </div>
+
+          <div class="meta">
+            ◷ Collect 8–9 pm
+          </div>
+
+          <div class="price-row">
+
+            <div>
+              <span class="price">£10.80</span>
+              <span class="old">£18.00</span>
+            </div>
+
+            <button
+              class="btn small reserve"
+              type="button"
+              data-offer="Sushi platter">
+              Select offer
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+      <!-- OFFER 4 -->
+
+      <article class="offer"
+        data-type="Vegetarian"
+        data-area="Oxford Road"
+        data-search="healthy salad bowl green bites vegetarian seasonal">
+
+        <div class="offer-img">
+
+          <img
+            src="assets/salad.jpg"
+            alt="Illustrative healthy seasonal salad bowl">
+
+          <span class="discount">50% OFF</span>
+
+        </div>
+
+        <div class="offer-body">
+
+          <span class="pill">Vegetarian · Oxford Road</span>
+
+          <h3>Healthy salad bowl</h3>
+
+          <p class="muted">
+            Seasonal salad bowl; ingredients and allergen details
+            require confirmation with the business.
+          </p>
+
+          <div class="meta">
+            📍 Green Bites · 1.1 km
+          </div>
+
+          <div class="meta">
+            ◷ Collect 7–8 pm
+          </div>
+
+          <div class="price-row">
+
+            <div>
+              <span class="price">£5.00</span>
+              <span class="old">£10.00</span>
+            </div>
+
+            <button
+              class="btn small reserve"
+              type="button"
+              data-offer="Healthy salad bowl">
+              Select offer
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+    <!-- CUSTOMER JOURNEY -->
+
+    <section style="margin-top:55px">
+
+      <div class="cta-band">
+
+        <div>
+
+          <h2>What happens after selecting food?</h2>
+
+          <p>
+            Discover how the proposed BiteEco marketplace
+            would connect consumers with participating
+            food businesses.
+          </p>
+
+        </div>
+
+        <a class="btn light" href="how-it-works.html">
+          Explore how it works →
+        </a>
+
+      </div>
+
+    </section>
+
+  </section>
+
 </main>
-<footer class="footer"><div class="container footer-grid">
-<div><a class="logo" href="index.html"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><p>Save food. Save money. Support local businesses. BiteEco is a proposed sustainable surplus-food marketplace designed around better use of suitable unsold food.</p></div>
-<div><h3>Explore</h3><div class="footer-links"><a href="find-food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="businesses.html">For Businesses</a><a href="sustainability.html">Sustainability</a></div></div>
-<div><h3>Help & Information</h3><div class="footer-links"><a href="about.html">About BiteEco</a><a href="blog.html">Blog / Resources</a><a href="support.html">FAQs & Support</a><a href="contact.html">Contact</a><a href="account.html">Account demo</a></div></div>
-<div><h3>Stay in the loop</h3><p>Get occasional updates about affordable food and reducing food waste.</p><form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!';"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Your email address" required><button class="btn small" type="submit">Join</button></form><p class="muted">Demo form only; no details are sent.</p></div>
-</div><div class="container copyright"><span>© 2026 BiteEco · Academic website prototype</span><span><a href="support.html">FAQs</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a> &nbsp;·&nbsp; Sample offers are illustrative</span></div></footer><script src="assets/site.js"></script></body></html>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container footer-grid">
+
+    <div>
+
+      <a class="logo" href="index.html">
+        <span class="leaf">❧</span>
+        <span>Bite<span>Eco</span></span>
+      </a>
+
+      <p>
+        Save food. Save money. Support local businesses.
+        BiteEco is a proposed sustainable surplus-food marketplace
+        designed around better use of suitable unsold food.
+      </p>
+
+    </div>
+
+    <div>
+
+      <h3>Explore</h3>
+
+      <div class="footer-links">
+        <a href="find-food.html">Find Food</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="businesses.html">For Businesses</a>
+        <a href="sustainability.html">Sustainability</a>
+      </div>
+
+    </div>
+
+    <div>
+
+      <h3>Help & Information</h3>
+
+      <div class="footer-links">
+        <a href="about.html">About BiteEco</a>
+        <a href="blog.html">Blog / Resources</a>
+        <a href="support.html">FAQs & Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account demo</a>
+      </div>
+
+    </div>
+
+    <div>
+
+      <h3>Stay in the loop</h3>
+
+      <p>
+        Get occasional updates about affordable food
+        and reducing food waste.
+      </p>
+
+      <form class="newsletter" id="newsletter-form">
+
+        <label class="sr-only" for="news-email">
+          Email address
+        </label>
+
+        <input
+          id="news-email"
+          type="email"
+          placeholder="Your email address"
+          required>
+
+        <button class="btn small" type="submit">
+          Join
+        </button>
+
+      </form>
+
+      <p class="muted" id="newsletter-status" role="status">
+        Demonstration only. No subscriptions are sent or stored.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="container copyright">
+
+    <span>© 2026 BiteEco · Academic website prototype</span>
+
+    <span>
+      <a href="support.html">FAQs</a>
+      ·
+      <a href="contact.html">Contact</a>
+      ·
+      Sample offers are illustrative
+    </span>
+
+  </div>
+
+</footer>
+
+<script src="assets/site.js"></script>
+
+</body>
+</html>
